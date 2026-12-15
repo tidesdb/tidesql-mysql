@@ -150,7 +150,7 @@ _fetch_url() {
 # to whatever is newest: a TideSQL release stores data in one library's on-disk format, and the
 # pairing is part of what the version means -- see VERSIONING.md.  --tidesdb-version overrides it
 # for trying a different library, and the plugin's CMake still refuses a different major.
-TIDESDB_PINNED_VERSION="v10.2.1"
+TIDESDB_PINNED_VERSION="v10.3.0"
 
 get_latest_tidesdb_version() {
     local version

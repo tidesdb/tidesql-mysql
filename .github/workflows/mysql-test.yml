@@ -16,7 +16,7 @@ on:
 # VERSIONING.md; move all three together.  Each job still prints the commit the
 # ref resolved to.
 env:
-  TIDESDB_REF: "v10.2.1"
+  TIDESDB_REF: "v10.3.0"
   MYSQL_VERSION: "mysql-26.7.0"
 
 jobs:
