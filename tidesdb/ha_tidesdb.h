@@ -54,11 +54,11 @@ extern "C"
    definition so the plugin descriptor and handler::table_type() cannot disagree. */
 #define TIDESQL_ENGINE_NAME "TidesDB"
 
-#define TIDESQL_VERSION_STR "2.2.0"
+#define TIDESQL_VERSION_STR "2.2.1"
 
 /* the whole version as one number, major-minor-patch a byte each, for the tidesdb_version_hex
    status variable a caller can compare numerically. */
-#define TIDESQL_VERSION_HEX 0x020200
+#define TIDESQL_VERSION_HEX 0x020201
 
 /* the version the plugin descriptor carries.  the server renders this field as "%d.%d" of its
    high and low bytes, so it holds the major and minor only; giving it the three-byte form above

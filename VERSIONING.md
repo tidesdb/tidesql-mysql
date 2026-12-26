@@ -17,7 +17,7 @@ than in engine code. The capabilities MySQL does and does not offer an engine
 are listed in **What MySQL offers the engine** below, and a change to that list
 versions like any other change to the public surface.
 
-## TideSQL 2.2.0 pairs with TidesDB v10.3.0
+## TideSQL 2.2.1 pairs with TidesDB v10.3.1
 
 The pairing is enforced at build time, not left to the operator: the plugin's
 CMake reads `TIDESDB_VERSION` from the installed `tidesdb/tidesdb_version.h` and
@@ -27,13 +27,13 @@ so a mismatch surfaces later as a missing library at load, or as a format the
 engine misreads.
 
 Each TideSQL release links exactly one TidesDB release and stores data in that
-library's on-disk format. TideSQL 2.2.0 links TidesDB v10.3.0 and writes the
+library's on-disk format. TideSQL 2.2.1 links TidesDB v10.3.1 and writes the
 v10 format line. The plugin version and the library version keep their own
 cadence, so the pairing is recorded here and surfaced at runtime through the
 `tidesdb_version` status variable for the plugin and `tidesdb_library_version`
 for the linked library.
 
-TideSQL 2.2.0 ships at **beta** maturity.
+TideSQL 2.2.1 ships at **beta** maturity.
 
 ## Major
 - The linked TidesDB major changes, which opens a new on-disk format line.
@@ -99,6 +99,7 @@ format line.
 | 2.0.0   | 10.1.1          | 10             | any TideSQL linking format 10 |
 | 2.1.0   | 10.2.1          | 10             | any TideSQL linking format 10 |
 | 2.2.0   | 10.3.0          | 10             | any TideSQL linking format 10 |
+| 2.2.1   | 10.3.1          | 10             | any TideSQL linking format 10 |
 
 - **TideSQL 2.x writes the v10 format line** by linking a TidesDB v10 release. It
   reads only the v10 format, so a database created by an earlier release line
@@ -123,6 +124,11 @@ format line.
   release's fixes to the manifest, compaction and the value log and its faster
   scans, with no change to the options or the format, so a store moves between
   2.1.0 and 2.2.0 in either direction without a dump.
+
+- **2.2.1 moves to TidesDB v10.3.1 and keeps format 10.** That release
+  applies each commit into the memtable its log record went to, so a commit
+  that meets a memtable rotation is recovered after a restart. No change to
+  the options or the format.
 
 Add a row per release. A release that moves none of the columns still gets a
 row, because "unchanged" is the answer an operator is looking for.
